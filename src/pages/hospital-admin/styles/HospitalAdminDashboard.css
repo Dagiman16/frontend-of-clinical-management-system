@@ -1,0 +1,811 @@
+/* Hospital Admin Dashboard Styles */
+
+/* CSS Custom Properties */
+:root {
+  --hospital-blue-bg: #dbeafe;
+  --hospital-blue-hover-bg: #bfdbfe;
+  --hospital-blue-fg: #1e40af;
+  
+  --hospital-green-bg: #dcfce7;
+  --hospital-green-hover-bg: #bbf7d0;
+  --hospital-green-fg: #166534;
+  
+  --hospital-orange-bg: #fed7aa;
+  --hospital-orange-hover-bg: #fdba74;
+  --hospital-orange-fg: #ea580c;
+  
+  --hospital-purple-bg: #e9d5ff;
+  --hospital-purple-hover-bg: #ddd6fe;
+  --hospital-purple-fg: #7c3aed;
+  
+  --hospital-red-bg: #fee2e2;
+  --hospital-red-hover-bg: #fecaca;
+  --hospital-red-fg: #dc2626;
+}
+
+[data-theme="dark"] {
+  --hospital-blue-bg: #1e3a8a;
+  --hospital-blue-hover-bg: #1d4ed8;
+  --hospital-blue-fg: #dbeafe;
+  
+  --hospital-green-bg: #166534;
+  --hospital-green-hover-bg: #15803d;
+  --hospital-green-fg: #dcfce7;
+  
+  --hospital-orange-bg: #ea580c;
+  --hospital-orange-hover-bg: #f97316;
+  --hospital-orange-fg: #fed7aa;
+  
+  --hospital-purple-bg: #7c3aed;
+  --hospital-purple-hover-bg: #8b5cf6;
+  --hospital-purple-fg: #e9d5ff;
+  
+  --hospital-red-bg: #dc2626;
+  --hospital-red-hover-bg: #ef4444;
+  --hospital-red-fg: #fee2e2;
+}
+
+/* Main container */
+.hospital-admin-dashboard {
+  padding: 1.5rem;
+  color: hsl(var(--foreground));
+  min-height: 100vh;
+  background-color: hsl(var(--background));
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: -0.025em;
+  color: hsl(var(--foreground));
+}
+
+@media (min-width: 768px) {
+  .dashboard-title {
+    font-size: 2.5rem;
+  }
+}
+
+.dashboard-subtitle {
+  font-size: 1rem;
+  color: hsl(var(--muted-foreground));
+  margin-top: 0.25rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Search container */
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.search-icon {
+  width: 1rem;
+  height: 1rem;
+  color: hsl(var(--muted-foreground));
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.search-input {
+  padding-left: 2.5rem;
+  width: 100%;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-card {
+  padding: 1.5rem;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.stat-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stat-icon-container {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon-container.blue {
+  background-color: var(--hospital-blue-bg);
+  color: var(--hospital-blue-fg);
+}
+
+.stat-icon-container.green {
+  background-color: var(--hospital-green-bg);
+  color: var(--hospital-green-fg);
+}
+
+.stat-icon-container.orange {
+  background-color: var(--hospital-orange-bg);
+  color: var(--hospital-orange-fg);
+}
+
+.stat-icon-container.purple {
+  background-color: var(--hospital-purple-bg);
+  color: var(--hospital-purple-fg);
+}
+
+.stat-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  margin: 0;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: hsl(var(--foreground));
+  margin: 0.25rem 0;
+}
+
+.stat-change {
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.stat-change.positive {
+  color: #10b981;
+}
+
+.stat-change.negative {
+  color: #ef4444;
+}
+
+.stat-change.neutral {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Quick Actions */
+.quick-actions-section {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: hsl(var(--foreground));
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.quick-action-button {
+  height: 3.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  border: none;
+  cursor: pointer;
+}
+
+.quick-action-button.blue {
+  background-color: var(--hospital-blue-bg);
+  color: var(--hospital-blue-fg);
+}
+
+.quick-action-button.blue:hover {
+  background-color: var(--hospital-blue-hover-bg);
+}
+
+.quick-action-button.green {
+  background-color: var(--hospital-green-bg);
+  color: var(--hospital-green-fg);
+}
+
+.quick-action-button.green:hover {
+  background-color: var(--hospital-green-hover-bg);
+}
+
+.quick-action-button.orange {
+  background-color: var(--hospital-orange-bg);
+  color: var(--hospital-orange-fg);
+}
+
+.quick-action-button.orange:hover {
+  background-color: var(--hospital-orange-hover-bg);
+}
+
+.quick-action-button.purple {
+  background-color: var(--hospital-purple-bg);
+  color: var(--hospital-purple-fg);
+}
+
+.quick-action-button.purple:hover {
+  background-color: var(--hospital-purple-hover-bg);
+}
+
+.action-badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.75rem;
+  border-radius: 9999px;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Content Grid */
+.main-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1280px) {
+  .main-content-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.content-card {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.card-header {
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin: 0;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.department-filter {
+  width: 10rem;
+}
+
+/* Departments List */
+.departments-list {
+  padding: 1rem;
+  max-height: 32rem;
+  overflow-y: auto;
+}
+
+.department-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  background-color: hsl(var(--card));
+  transition: all 0.2s ease-in-out;
+}
+
+.department-item:hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.department-item:last-child {
+  margin-bottom: 0;
+}
+
+.department-info {
+  flex: 1;
+}
+
+.department-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.department-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin: 0;
+}
+
+.department-head {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  margin: 0 0 0.75rem 0;
+}
+
+.department-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.occupancy-bar {
+  margin-top: 0.5rem;
+}
+
+.occupancy-label {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 0.25rem;
+}
+
+.occupancy-progress {
+  width: 100%;
+  height: 0.5rem;
+  background-color: hsl(var(--muted));
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.occupancy-fill {
+  height: 100%;
+  background-color: #10b981;
+  border-radius: 9999px;
+  transition: width 0.3s ease-in-out;
+}
+
+/* Side Panels */
+.side-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Staff List */
+.staff-list {
+  padding: 1rem;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.staff-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.staff-item:last-child {
+  border-bottom: none;
+}
+
+.staff-info {
+  flex: 1;
+}
+
+.staff-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.staff-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.staff-details {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.staff-department {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.staff-patients {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  margin: 0;
+}
+
+/* Registrations List */
+.registrations-list {
+  padding: 1rem;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.registration-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.registration-item:last-child {
+  border-bottom: none;
+}
+
+.registration-info {
+  flex: 1;
+}
+
+.registration-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.registration-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.registration-department {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  margin: 0 0 0.25rem 0;
+}
+
+.registration-date {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  margin: 0;
+}
+
+.registration-actions {
+  margin-left: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  padding: 2rem;
+  margin: 0;
+}
+
+/* Status Badges */
+.status-badge-active {
+  background-color: var(--hospital-green-bg);
+  color: var(--hospital-green-fg);
+}
+
+.status-badge-maintenance {
+  background-color: var(--hospital-orange-bg);
+  color: var(--hospital-orange-fg);
+}
+
+.status-badge-closed {
+  background-color: var(--hospital-red-bg);
+  color: var(--hospital-red-fg);
+}
+
+.status-badge-on-leave {
+  background-color: var(--hospital-orange-bg);
+  color: var(--hospital-orange-fg);
+}
+
+.status-badge-inactive {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+
+/* Role Badges */
+.role-badge-doctor {
+  background-color: var(--hospital-blue-bg);
+  color: var(--hospital-blue-fg);
+}
+
+.role-badge-nurse {
+  background-color: var(--hospital-green-bg);
+  color: var(--hospital-green-fg);
+}
+
+.role-badge-staff {
+  background-color: var(--hospital-purple-bg);
+  color: var(--hospital-purple-fg);
+}
+
+.header-badge {
+  background-color: #ef4444;
+  color: white;
+  margin-left: 0.5rem;
+}
+
+/* Dialog Styles */
+.dialog-content {
+  max-width: 32rem;
+  width: 90vw;
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.registration-review {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.review-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.review-field p {
+  margin: 0;
+  color: hsl(var(--foreground));
+}
+
+.approve-button {
+  background-color: var(--hospital-green-bg);
+  color: var(--hospital-green-fg);
+}
+
+.approve-button:hover {
+  background-color: var(--hospital-green-hover-bg);
+}
+
+/* Icon sizes */
+.icon-xs {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.icon-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .hospital-admin-dashboard {
+    padding: 1rem;
+  }
+  
+  .dashboard-title {
+    font-size: 1.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .department-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .staff-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .registration-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
+/* Reports Dialog Styles */
+.reports-content {
+  margin: 1rem 0;
+}
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .reports-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.report-card {
+  padding: 1rem;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.report-header h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin: 0;
+}
+
+.report-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.report-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.report-stat .stat-label {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.report-stat .stat-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.report-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .report-actions {
+    flex-direction: column;
+  }
+}
+
+/* Enhanced responsive design for mobile */
+@media (max-width: 480px) {
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .report-card {
+    padding: 0.75rem;
+  }
+  
+  .report-header h4 {
+    font-size: 0.8rem;
+  }
+  
+  .report-stat .stat-label {
+    font-size: 0.7rem;
+  }
+  
+  .report-stat .stat-value {
+    font-size: 0.8rem;
+  }
+}

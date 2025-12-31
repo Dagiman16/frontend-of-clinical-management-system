@@ -1,0 +1,195 @@
+/* Doctor Main Dashboard Specific Styles */
+
+.doctor-main-dashboard {
+  /* Custom styles for doctor main dashboard */
+}
+
+/* Doctor info card in sidebar */
+.doctor-info-card {
+  @apply mb-6 p-3 bg-sidebar-accent/50 rounded-lg;
+}
+
+.doctor-info-card .doctor-avatar {
+  @apply w-10 h-10;
+}
+
+.doctor-info-card .doctor-name {
+  @apply text-sm font-medium text-sidebar-foreground truncate;
+}
+
+.doctor-info-card .doctor-department {
+  @apply text-xs text-muted-foreground truncate;
+}
+
+/* Sidebar navigation items */
+.doctor-nav-item {
+  @apply w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all group;
+}
+
+.doctor-nav-item.active {
+  @apply bg-sidebar-primary text-sidebar-primary-foreground shadow-lg shadow-sidebar-primary/30;
+}
+
+.doctor-nav-item:not(.active) {
+  @apply text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:translate-x-1;
+}
+
+.doctor-nav-item .nav-icon {
+  @apply text-blue-500;
+}
+
+.doctor-nav-item.active .nav-icon {
+  @apply text-sidebar-primary-foreground;
+}
+
+.doctor-nav-item .nav-content {
+  @apply flex-1 text-left;
+}
+
+.doctor-nav-item .nav-title {
+  @apply font-medium;
+}
+
+.doctor-nav-item .nav-description {
+  @apply text-xs text-muted-foreground group-hover:text-sidebar-accent-foreground;
+}
+
+/* Profile dialog styles */
+.profile-dialog {
+  @apply sm:max-w-2xl max-h-[80vh] overflow-y-auto bg-card border-border text-card-foreground;
+}
+
+.profile-section {
+  @apply space-y-4;
+}
+
+.profile-section-title {
+  @apply text-lg font-semibold text-foreground flex items-center gap-2;
+}
+
+.profile-form-grid {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.profile-form-field {
+  @apply space-y-2;
+}
+
+.profile-form-label {
+  @apply text-foreground flex items-center gap-1;
+}
+
+.profile-form-input {
+  @apply bg-input border-border text-foreground;
+}
+
+/* Header search bar */
+.doctor-search-bar {
+  @apply flex-1 max-w-xl mx-4 hidden md:block;
+}
+
+.doctor-search-input {
+  @apply w-full pl-10 bg-input border-border text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-ring;
+}
+
+/* Footer styling */
+.doctor-footer {
+  @apply fixed bottom-0 left-0 right-0 z-20 bg-background border-t border-border lg:left-64 flex items-center justify-center p-3 text-sm text-muted-foreground;
+}
+
+.doctor-footer-content {
+  @apply flex items-center gap-2;
+}
+
+/* Content area styling */
+.doctor-content-area {
+  @apply space-y-6;
+}
+
+.doctor-content-header {
+  @apply flex items-center justify-between;
+}
+
+.doctor-content-title {
+  @apply text-2xl font-bold text-foreground;
+}
+
+.doctor-content-description {
+  @apply text-muted-foreground;
+}
+
+/* Placeholder content styling */
+.doctor-placeholder {
+  @apply text-center py-12;
+}
+
+.doctor-placeholder-icon {
+  @apply w-16 h-16 text-muted-foreground mx-auto mb-4;
+}
+
+.doctor-placeholder-title {
+  @apply text-lg font-semibold mb-2;
+}
+
+.doctor-placeholder-description {
+  @apply text-muted-foreground;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .profile-form-grid {
+    @apply grid-cols-1;
+  }
+  
+  .doctor-nav-item .nav-description {
+    @apply hidden;
+  }
+  
+  .doctor-info-card {
+    @apply p-2;
+  }
+  
+  .doctor-info-card .doctor-name {
+    @apply text-xs;
+  }
+  
+  .doctor-info-card .doctor-department {
+    @apply text-[10px];
+  }
+}
+
+/* Dark mode specific adjustments */
+@media (prefers-color-scheme: dark) {
+  .doctor-nav-item .nav-icon {
+    @apply text-blue-400;
+  }
+}
+
+/* Animation for sidebar items */
+.doctor-nav-item {
+  transition: all 0.2s ease-in-out;
+}
+
+.doctor-nav-item:hover {
+  transform: translateX(4px);
+}
+
+.doctor-nav-item.active {
+  transform: translateX(0);
+}
+
+/* Profile dialog animations */
+.profile-dialog {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

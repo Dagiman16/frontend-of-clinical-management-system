@@ -1,0 +1,180 @@
+/* Doctor Dashboard Specific Styles */
+
+.doctor-dashboard {
+  /* Custom styles for doctor dashboard */
+}
+
+/* Priority indicators */
+.priority-emergency {
+  @apply border-red-500 bg-red-50 dark:bg-red-950/20;
+}
+
+.priority-urgent {
+  @apply border-orange-500 bg-orange-50 dark:bg-orange-950/20;
+}
+
+.priority-normal {
+  @apply border-green-500 bg-green-50 dark:bg-green-950/20;
+}
+
+/* Status indicators */
+.status-waiting {
+  @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300;
+}
+
+.status-in-progress {
+  @apply bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300;
+}
+
+.status-completed {
+  @apply bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300;
+}
+
+.status-cancelled {
+  @apply bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300;
+}
+
+/* Lab result status */
+.lab-normal {
+  @apply bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300;
+}
+
+.lab-abnormal {
+  @apply bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300;
+}
+
+.lab-critical {
+  @apply bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300;
+}
+
+.lab-pending {
+  @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300;
+}
+
+/* Prescription status */
+.prescription-active {
+  @apply bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300;
+}
+
+.prescription-completed {
+  @apply bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300;
+}
+
+.prescription-stopped {
+  @apply bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300;
+}
+
+.prescription-expired {
+  @apply bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300;
+}
+
+/* Pharmacy status */
+.pharmacy-pending {
+  @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300;
+}
+
+.pharmacy-dispensed {
+  @apply bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300;
+}
+
+.pharmacy-partially-dispensed {
+  @apply bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300;
+}
+
+/* Vital signs display */
+.vital-signs {
+  @apply grid grid-cols-3 gap-2 text-xs;
+}
+
+.vital-sign-item {
+  @apply px-2 py-1 rounded text-center;
+}
+
+.vital-temperature {
+  @apply bg-blue-100 dark:bg-blue-900;
+}
+
+.vital-bp {
+  @apply bg-green-100 dark:bg-green-900;
+}
+
+.vital-hr {
+  @apply bg-red-100 dark:bg-red-900;
+}
+
+/* Queue number styling */
+.queue-number {
+  @apply w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm;
+}
+
+/* Emergency pulse animation */
+.emergency-pulse {
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Medication card styling */
+.medication-card {
+  @apply bg-muted/50 p-3 rounded-lg border-l-4;
+}
+
+.medication-active {
+  @apply border-l-green-500;
+}
+
+.medication-stopped {
+  @apply border-l-red-500;
+}
+
+/* Lab parameter styling */
+.lab-parameter {
+  @apply flex items-center justify-between p-3 border rounded-lg;
+}
+
+.lab-parameter-high {
+  @apply border-red-200 bg-red-50 dark:bg-red-950/20;
+}
+
+.lab-parameter-low {
+  @apply border-blue-200 bg-blue-50 dark:bg-blue-950/20;
+}
+
+.lab-parameter-critical {
+  @apply border-red-500 bg-red-100 dark:bg-red-950/30;
+}
+
+.lab-parameter-normal {
+  @apply border-green-200 bg-green-50 dark:bg-green-950/20;
+}
+
+/* Quick action buttons */
+.quick-action-btn {
+  @apply h-auto p-3 flex flex-col items-center gap-2 hover:shadow-md transition-all;
+}
+
+.quick-action-icon {
+  @apply p-2 rounded-lg text-white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .vital-signs {
+    @apply grid-cols-2;
+  }
+  
+  .quick-action-btn {
+    @apply p-2 gap-1;
+  }
+  
+  .quick-action-icon {
+    @apply p-1;
+  }
+}

@@ -1,0 +1,125 @@
+/* src/app/globals.css (or similar) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* White */
+    --foreground: 222.2 84% 4.9%; /* Blackish */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%; /* Dark Blue */
+    --primary-foreground: 210 20% 98%; /* White */
+    --secondary: 210 40% 96.1%; /* Light Gray */
+    --secondary-foreground: 222.2 47.4% 11.2%; /* Dark Blue */
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+
+    /* Sidebar Colors - Light Theme */
+    --sidebar-background: 216 10% 20%; /* Dark Slate for sidebar */
+    --sidebar-foreground: 210 20% 98%; /* Light text for sidebar */
+    --sidebar-primary: 217 91% 60%; /* Blue for active nav */
+    --sidebar-primary-foreground: 210 20% 98%; /* White text on active nav */
+    --sidebar-accent: 216 10% 28%; /* Slightly lighter slate for hover */
+    --sidebar-accent-foreground: 210 20% 98%; /* White text on hover */
+    --sidebar-border: 216 10% 24%; /* Border for sidebar */
+    --sidebar-ring: 216 10% 20%; /* Example ring for sidebar */
+
+    /* Quick Action Button Colors - Light Theme */
+    --quick-action-blue-bg: 217 91% 60%; /* A clear blue */
+    --quick-action-blue-hover-bg: 217 91% 50%; /* Darker blue on hover */
+    --quick-action-blue-fg: 210 20% 98%;
+
+    --quick-action-green-bg: 142 70% 50%; /* A clear green */
+    --quick-action-green-hover-bg: 142 70% 40%; /* Darker green on hover */
+    --quick-action-green-fg: 210 20% 98%;
+
+    --quick-action-red-bg: 0 84.2% 60.2%; /* A clear red */
+    --quick-action-red-hover-bg: 0 84.2% 50.2%; /* Darker red on hover */
+    --quick-action-red-fg: 210 20% 98%;
+
+    --quick-action-orange-bg: 30 98% 50%; /* A clear orange */
+    --quick-action-orange-hover-bg: 30 98% 40%; /* Darker orange on hover */
+    --quick-action-orange-fg: 210 20% 98%;
+
+    /* Chart Colors - Light Theme */
+    --chart-1: 187 85% 53%; /* Cyan */
+    --chart-2: 197 37% 24%; /* Darker Blue */
+    --chart-3: 173 58% 39%; /* Teal */
+    --chart-4: 43 74% 66%; /* Yellow */
+    --chart-5: 142 70% 50%; /* Green (for occupancy example) */
+    --chart-foreground: 0 0% 0%; /* Default foreground for chart icons, adjust if needed */
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%; /* Dark Blueish-Black */
+    --foreground: 210 20% 98%; /* White */
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 20% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 210 20% 98%; /* White */
+    --primary-foreground: 222.2 47.4% 11.2%; /* Dark Blue */
+    --secondary: 217.2 32.6% 17.5%; /* Dark Gray */
+    --secondary-foreground: 210 20% 98%; /* White */
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    /* Sidebar Colors - Dark Theme */
+    --sidebar-background: 222.2 84% 4.9%; /* Even darker for sidebar */
+    --sidebar-foreground: 210 20% 98%; /* White text */
+    --sidebar-primary: 217 91% 60%; /* Blue for active nav (can be the same or different) */
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 222.2 84% 10%; /* Slightly lighter than background for hover */
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 222.2 84% 8%; /* Darker border */
+    --sidebar-ring: 222.2 84% 4.9%;
+
+    /* Quick Action Button Colors - Dark Theme */
+    --quick-action-blue-bg: 217 91% 60%; /* A clear blue */
+    --quick-action-blue-hover-bg: 217 91% 70%; /* Lighter blue on hover for dark theme */
+    --quick-action-blue-fg: 210 20% 98%;
+
+    --quick-action-green-bg: 142 70% 50%; /* A clear green */
+    --quick-action-green-hover-bg: 142 70% 60%; /* Lighter green on hover for dark theme */
+    --quick-action-green-fg: 210 20% 98%;
+
+    --quick-action-red-bg: 0 84.2% 60.2%; /* A clear red */
+    --quick-action-red-hover-bg: 0 84.2% 70.2%; /* Lighter red on hover for dark theme */
+    --quick-action-red-fg: 210 20% 98%;
+
+    --quick-action-orange-bg: 30 98% 50%; /* A clear orange */
+    --quick-action-orange-hover-bg: 30 98% 60%; /* Lighter orange on hover for dark theme */
+    --quick-action-orange-fg: 210 20% 98%;
+
+    /* Chart Colors - Dark Theme */
+    --chart-1: 187 85% 53%; /* Cyan */
+    --chart-2: 197 37% 24%; /* Darker Blue */
+    --chart-3: 173 58% 39%; /* Teal */
+    --chart-4: 43 74% 66%; /* Yellow */
+    --chart-5: 142 70% 50%; /* Green */
+    --chart-foreground: 210 20% 98%; /* White foreground for chart icons */
+  }
+}
+
+html, body, #root {
+  height: 100%;
+}
